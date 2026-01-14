@@ -109,7 +109,7 @@ arr13.splice(arr13.indexOf(5), 1, ...arrToImplement.splice(0, 3));
 console.log(arr13); // Перевірка вихідного масиву
 console.log(arrToImplement); // Перевірка додаткового масиву
 
-// Завдання 13*
+// Завдання 13* 1)
 
 /**
  * Function gets string value and array of vowels, where determined all need vowels to check in string and returns count of these vowels
@@ -138,5 +138,37 @@ console.log(countVowels('lorem ipsum dolor sit amet', vowelsArray));
 // Перевірка на власному прикладі:
 console.log(
   countVowels('The quick brown fox jumps over the lazy dog', vowelsArray)
+);
+// Очікуваний результат: 12
+
+// Завдання 13* 2)
+
+/**
+ * Function gets string value and array of vowels, where determined all need vowels to check in string and returns count of these vowels
+ * @param {string} str Incoming string value
+ * @param {array} vowelsArray Array of vowels that will determine, which symbols should be counted
+ * @returns {number} count of vowels in str string
+ */
+function countVowels2(str, vowelsArray) {
+  let count = 0; // змінна-акумулятор
+  // Цикл for..of для перебирання рядка посимвольно
+  for (const char of str) {
+    // Використання методу .includes() та стрілкової функції-колбеку для перевірки, чи є в масиві голосних символ, і якщо є, включити його в кількість
+    if (vowelsArray.includes(char)) {
+      count++; // Збільшення змінної акумулятора
+    }
+  }
+  return count;
+}
+
+const vowelsArray2 = ['a', 'e', 'i', 'o', 'u', 'y'];
+
+// Перевірка на наведених у завданні прикладах:
+console.log(countVowels2('hello to you', vowelsArray2));
+console.log(countVowels2('lorem ipsum dolor sit amet', vowelsArray2));
+
+// Перевірка на власному прикладі:
+console.log(
+  countVowels2('The quick brown fox jumps over the lazy dog', vowelsArray2)
 );
 // Очікуваний результат: 12

@@ -172,3 +172,37 @@ console.log(
   countVowels2('The quick brown fox jumps over the lazy dog', vowelsArray2)
 );
 // Очікуваний результат: 12
+
+// Завдання 13* 3)
+
+/**
+ * Function gets string value and array of vowels, where determined all need vowels to check in string and returns count of these vowels
+ * @param {string} str Incoming string value
+ * @param {array} vowelsArray Array of vowels that will determine, which symbols should be counted
+ * @returns {number} count of vowels in str string
+ */
+function countVowels3(str, vowelsArray) {
+  let count = 0; // змінна-акумулятор
+  // Цикл for..of для перебирання рядка посимвольно
+  for (const char of str) {
+    // Використання методу .forEach() та стрілкової функції-колбеку для перевірки, чи є в масиві голосних символ, і якщо є, включити його в кількість
+    vowelsArray.forEach((v) => {
+      if (v === char) {
+        count++; // Збільшення змінної акумулятора
+      }
+    });
+  }
+  return count;
+}
+
+const vowelsArray3 = ['a', 'e', 'i', 'o', 'u', 'y'];
+
+// Перевірка на наведених у завданні прикладах:
+console.log(countVowels3('hello to you', vowelsArray3));
+console.log(countVowels3('lorem ipsum dolor sit amet', vowelsArray3));
+
+// Перевірка на власному прикладі:
+console.log(
+  countVowels3('The quick brown fox jumps over the lazy dog', vowelsArray3)
+);
+// Очікуваний результат: 12

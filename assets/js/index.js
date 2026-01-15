@@ -120,9 +120,9 @@ console.log(arrToImplement); // Перевірка додаткового мас
 function countVowels(str, vowelsArray) {
   let count = 0; // змінна-акумулятор
   // Цикл for..of для перебирання рядка посимвольно
-  for (const char of str) {
+  for (const char of str.toLowerCase()) {
     // Використання методу .some() та стрілкової функції-колбеку для перевірки, чи є символ одним з тих, які наведені в масиві
-    if (vowelsArray.some((v) => v === char.toLowerCase())) {
+    if (vowelsArray.some((v) => v === char)) {
       count++; // Збільшення змінної акумулятора
     }
   }
@@ -152,7 +152,7 @@ console.log(
 function countVowels2(str, vowelsArray) {
   let count = 0; // змінна-акумулятор
   // Цикл for..of для перебирання рядка посимвольно
-  for (const char of str) {
+  for (const char of str.toLowerCase()) {
     // Використання методу .includes() та стрілкової функції-колбеку для перевірки, чи є в масиві голосних символ, і якщо є, включити його в кількість
     if (vowelsArray.includes(char)) {
       count++; // Збільшення змінної акумулятора
@@ -184,7 +184,7 @@ console.log(
 function countVowels3(str, vowelsArray) {
   let count = 0; // змінна-акумулятор
   // Цикл for..of для перебирання рядка посимвольно
-  for (const char of str) {
+  for (const char of str.toLowerCase()) {
     // Використання методу .forEach() та стрілкової функції-колбеку для перевірки, чи є в масиві голосних символ, і якщо є, включити його в кількість
     vowelsArray.forEach((v) => {
       if (v === char) {
@@ -204,5 +204,66 @@ console.log(countVowels3('lorem ipsum dolor sit amet', vowelsArray3));
 // Перевірка на власному прикладі:
 console.log(
   countVowels3('The quick brown fox jumps over the lazy dog', vowelsArray3)
+);
+// Очікуваний результат: 12
+
+// Завдання 13* 4)
+
+/**
+ * Function gets string value and array of vowels, where determined all need vowels to check in string and returns count of these vowels
+ * @param {string} str Incoming string value
+ * @param {array} vowelsArray Array of vowels that will determine, which symbols should be counted
+ * @returns {number} count of vowels in str string
+ */
+function countVowels4(str, vowelsArray) {
+  let count = 0; // змінна-акумулятор
+  // Цикл for..of для перебирання рядка посимвольно
+  for (const char of str.toLowerCase()) {
+    // Використання методу .filter() та стрілкової функції-колбеку для посимвольного відбору з масиву потрібних літер, і якщо така є, включити її в кількість
+    if (vowelsArray.filter((v) => v === char).length > 0) {
+      count++;
+    }
+  }
+  return count;
+}
+
+const vowelsArray4 = ['a', 'e', 'i', 'o', 'u', 'y'];
+
+// Перевірка на наведених у завданні прикладах:
+console.log(countVowels4('hello to you', vowelsArray4));
+console.log(countVowels4('lorem ipsum dolor sit amet', vowelsArray4));
+
+// Перевірка на власному прикладі:
+console.log(
+  countVowels4('The quick brown fox jumps over the lazy dog', vowelsArray4)
+);
+// Очікуваний результат: 12
+
+// Завдання 13* 5)
+
+/**
+ * Function gets string value and array of vowels, where determined all need vowels to check in string and returns count of these vowels
+ * @param {string} str Incoming string value
+ * @param {array} vowelsArray Array of vowels that will determine, which symbols should be counted
+ * @returns {number} count of vowels in str string
+ */
+function countVowels5(str, vowelsArray) {
+  // Використання методу .reduce() та стрілкової функції-колбеку для розібраного на символи і запакованого в масив рядка str
+  return [...str.toLowerCase()].reduce((accum, v) => {
+    // Рахуемо кількість співпадінь з масивом голосних, використовуючи для нього метод .includes()
+    return vowelsArray.includes(v) ? accum + 1 : accum;
+    // Початок відліку з нуля
+  }, 0);
+}
+
+const vowelsArray5 = ['a', 'e', 'i', 'o', 'u', 'y'];
+
+// Перевірка на наведених у завданні прикладах:
+console.log(countVowels5('hello to you', vowelsArray5));
+console.log(countVowels5('lorem ipsum dolor sit amet', vowelsArray5));
+
+// Перевірка на власному прикладі:
+console.log(
+  countVowels5('The quick brown fox jumps over the lazy dog', vowelsArray5)
 );
 // Очікуваний результат: 12
